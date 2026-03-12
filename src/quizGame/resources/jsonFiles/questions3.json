@@ -1,0 +1,116 @@
+{
+  "quizName": "Java Basics",
+  "timePerQuestion": 15,
+  "questions": [
+    {
+      "question": "Which keyword is used to create a subclass in Java?",
+      "choices": [
+        "inherits",
+        "extends",
+        "implements",
+        "super"
+      ],
+      "answer": 2,
+      "image": "images/java_inheritance_diagram.png"
+    },
+    {
+      "question": "What is the correct way to declare a variable that cannot be changed (a constant)?",
+      "choices": [
+        "const int x = 10;",
+        "static int x = 10;",
+        "final int x = 10;",
+        "immutable int x = 10;"
+      ],
+      "answer": 3,
+      "image": "images/java_final_keyword.png"
+    },
+    {
+      "question": "Which data type is used to create a variable that should store text?",
+      "choices": [
+        "myString",
+        "string",
+        "String",
+        "Txt"
+      ],
+      "answer": 3,
+      "image": "images/java_string_declaration.png"
+    },
+    {
+      "question": "What is the entry point of any Java program?",
+      "choices": [
+        "public void start()",
+        "public static void main(String[] args)",
+        "private static void main()",
+        "void main()"
+      ],
+      "answer": 2,
+      "image": "images/java_main_method.png"
+    },
+    {
+      "question": "Which operator is used to compare two values for equality?",
+      "choices": [
+        "=",
+        "equals",
+        "==",
+        "is"
+      ],
+      "answer": 3,
+      "image": "images/java_comparison_operators.png"
+    },
+    {
+      "question": "How do you find the number of elements in an array named 'data'?",
+      "choices": [
+        "data.length",
+        "data.size()",
+        "data.count()",
+        "data.length()"
+      ],
+      "answer": 1,
+      "image": "images/java_array_length.png"
+    },
+    {
+      "question": "Which of these is NOT a primitive data type in Java?",
+      "choices": [
+        "int",
+        "boolean",
+        "double",
+        "Integer"
+      ],
+      "answer": 4,
+      "image": "images/java_primitives_vs_objects.png"
+    },
+    {
+      "question": "What does the 'break' statement do in a loop?",
+      "choices": [
+        "Skips the current iteration",
+        "Exits the loop entirely",
+        "Restarts the loop",
+        "Pause the program"
+      ],
+      "answer": 2,
+      "image": "images/java_break_statement.png"
+    },
+    {
+      "question": "Which access modifier makes a member accessible only within its own class?",
+      "choices": [
+        "public",
+        "protected",
+        "private",
+        "default"
+      ],
+      "answer": 3,
+      "image": "images/java_access_modifiers.png"
+    },
+    {
+      "question": "Which method is used to return a string in all uppercase letters?",
+      "choices": [
+        "upperCase()",
+        "tostring()",
+        "toUpperCase()",
+        "changeUpper()"
+      ],
+      "answer": 3,
+      "image": "images/java_string_methods.png"
+    }
+  ]
+}

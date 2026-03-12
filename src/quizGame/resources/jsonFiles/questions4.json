@@ -1,0 +1,116 @@
+{
+  "quizName": "Solar System",
+  "timePerQuestion": 40,
+  "questions": [
+    {
+      "question": "Which planet is the largest in our solar system?",
+      "choices": [
+        "Saturn",
+        "Neptune",
+        "Jupiter",
+        "Uranus"
+      ],
+      "answer": 3,
+      "image": "images/jupiter_size_comparison.png"
+    },
+    {
+      "question": "Which planet is known for its prominent and complex ring system?",
+      "choices": [
+        "Mars",
+        "Saturn",
+        "Venus",
+        "Jupiter"
+      ],
+      "answer": 2,
+      "image": "images/saturn_rings.png"
+    },
+    {
+      "question": "What is the smallest planet in the solar system?",
+      "choices": [
+        "Mercury",
+        "Mars",
+        "Earth",
+        "Pluto"
+      ],
+      "answer": 1,
+      "image": "images/mercury_planet.png"
+    },
+    {
+      "question": "Which planet is often called Earth's twin due to its similar size?",
+      "choices": [
+        "Mars",
+        "Mercury",
+        "Venus",
+        "Neptune"
+      ],
+      "answer": 3,
+      "image": "images/venus_surface.png"
+    },
+    {
+      "question": "Which planet has the Great Red Spot, a giant storm?",
+      "choices": [
+        "Jupiter",
+        "Saturn",
+        "Mars",
+        "Neptune"
+      ],
+      "answer": 1,
+      "image": "images/jupiter_great_red_spot.png"
+    },
+    {
+      "question": "Which planet is the farthest from the Sun?",
+      "choices": [
+        "Uranus",
+        "Saturn",
+        "Neptune",
+        "Pluto"
+      ],
+      "answer": 3,
+      "image": "images/neptune_blue_planet.png"
+    },
+    {
+      "question": "What planet is known as the 'Red Planet'?",
+      "choices": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "answer": 2,
+      "image": "images/mars_landscape.png"
+    },
+    {
+      "question": "Which planet rotates on its side?",
+      "choices": [
+        "Neptune",
+        "Uranus",
+        "Saturn",
+        "Venus"
+      ],
+      "answer": 2,
+      "image": "images/uranus_tilt.png"
+    },
+    {
+      "question": "Which is the hottest planet in our solar system?",
+      "choices": [
+        "Mercury",
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "answer": 3,
+      "image": "images/venus_atmosphere.png"
+    },
+    {
+      "question": "How many planets in our solar system are classified as gas giants?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "image": "images/gas_giants_comparison.png"
+    }
+  ]
+}
