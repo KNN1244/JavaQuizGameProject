@@ -23,6 +23,9 @@ public class CardLayoutFrame extends JFrame {
 
     private List<JComponent> scalableComponentList = new ArrayList<>();
 
+    // File Paths
+    private String iconPath = "src/quizGame/resources/icons";
+    private String imagePath = "src/quizGame/resources/images";
 
     // General Panel Buttons
     private JButton startButton;
@@ -40,7 +43,6 @@ public class CardLayoutFrame extends JFrame {
 
     // Menu Buttons
     private JButton menuSettingsButton;
-    private JButton pauseButton;
     private JCheckBox muteCheckBox;
     private JLabel menuLabel;
 
@@ -83,11 +85,10 @@ public class CardLayoutFrame extends JFrame {
     private Border rainbowBorder;
 
     // Images and Icons
-    private String[] imageNames = {"backgroundPattern"};
-    private String[] iconNames = {"alarm", "alarmRed", "check", "cog", "cross",
-            "cycle", "exit", "gamepad", "play", "return", "save", "speaker", "speakerOff", "textSize", "truce", "waxTablet"};
-    private int iconWidth = 32;
-    private int iconHeight = 32;
+    private List<String> imageNames;
+    private List<String> iconNames;
+    private int iconWidth = 36;
+    private int iconHeight = 36;
     // Use a Map to store the original Image objects for scaling later
     private Map<String, Image> imageLibrary = new HashMap<>();
     private Map<String, ImageIcon> iconLibrary = new HashMap<>();
@@ -145,13 +146,16 @@ public class CardLayoutFrame extends JFrame {
 
         gbc = new GridBagConstraints();
 
+        FileLoader questionsLoader = new FileLoader();
+        imageNames = questionsLoader.getFileNames(imagePath);
+        iconNames = questionsLoader.getFileNames(iconPath);
+
         loadFonts();
         loadBorders();
         loadAllIcons();
         loadAllImages();
 
         // load all quizes to speed up program later
-        QuestionLoader questionsLoader = new QuestionLoader();
         for (int i = 0; i < currentNumberOfQuizes; i++) {
             questionsLoader.readJSONFile(i + 1);
             questionPairs.add(questionsLoader.questionPairs);
@@ -247,7 +251,7 @@ public class CardLayoutFrame extends JFrame {
 
     private void loadAllIcons() {
         for (String name : iconNames) {
-            String path = "resources/icons/" + name + ".png";
+            String path = "resources/icons/" + name;
             URL imgURL = getClass().getResource(path);
             // check if image exists
             if (imgURL != null) {
@@ -263,7 +267,7 @@ public class CardLayoutFrame extends JFrame {
     
     private void loadAllImages() {
         for (String name : imageNames) {
-            String path = "resources/images/" + name + ".png";
+            String path = "resources/images/" + name;
             URL imgURL = getClass().getResource(path);
             // check if image exists
             if (imgURL != null) {
@@ -344,7 +348,7 @@ public class CardLayoutFrame extends JFrame {
     // Welcome Panel
     // Title panel that welcomes the player
     private void createWelcomePanel() {
-        welcomePanel = new ImagePanel(imageLibrary.get("backgroundPattern"), new BorderLayout(10,10), bigGapBorder);
+        welcomePanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"), new BorderLayout(10,10), bigGapBorder);
         welcomePanel.add(new JButton("hello"));
 
         JPanel titlePanel = createTitlePanel("Welcome To Kaung's Quiz Game!",new Color(245, 137, 63));
@@ -352,13 +356,13 @@ public class CardLayoutFrame extends JFrame {
 
         JPanel buttonPanel = new JPanel(new GridLayout(0,4,10,10));
         buttonPanel.setOpaque(false);
-        startButton = createPrimaryButton("Start game!", iconLibrary.get("gamepad"), new Color(0, 146, 219));
+        startButton = createPrimaryButton("Start game!", iconLibrary.get("gamepad.png"), new Color(0, 146, 219));
         buttonPanel.add(startButton);
-        creditsButton = createPrimaryButton("Credits", iconLibrary.get("waxTablet"), new Color(0, 146, 219));
+        creditsButton = createPrimaryButton("Credits", iconLibrary.get("waxTablet.png"), new Color(0, 146, 219));
         buttonPanel.add(creditsButton);
-        settingsButton = createPrimaryButton("Setting", iconLibrary.get("cog"), new Color(0, 146, 219));
+        settingsButton = createPrimaryButton("Setting", iconLibrary.get("cog.png"), new Color(0, 146, 219));
         buttonPanel.add(settingsButton);
-        quitButton = createPrimaryButton("Quit Game?", iconLibrary.get("exit"), new Color(0, 146, 219));
+        quitButton = createPrimaryButton("Quit Game?", iconLibrary.get("exit.png"), new Color(0, 146, 219));
         buttonPanel.add(quitButton);
         welcomePanel.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -373,7 +377,7 @@ public class CardLayoutFrame extends JFrame {
     // Settings Panel
     // Used to change various settings regarding the game
     private void createSettingsPanel() {
-        settingsPanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        settingsPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel titlePanel = createTitlePanel("Settings", new Color(239,119,30));
         settingsPanel.add(titlePanel, BorderLayout.NORTH);
@@ -381,7 +385,7 @@ public class CardLayoutFrame extends JFrame {
         JPanel buttonPanel = new JPanel(new GridLayout(0,2,10,10));
         buttonPanel.setBackground(new Color(50, 50, 190, 128));
         buttonPanel.setBorder(blackLineBorder);
-        JLabel volumeLabel = createLabel("Volume", iconLibrary.get("speaker"), defaultFontBold);
+        JLabel volumeLabel = createLabel("Volume", iconLibrary.get("speaker.png"), defaultFontBold);
         buttonPanel.add(volumeLabel);
 
         JPanel volumePanel = new JPanel(new GridLayout(1,1));
@@ -395,7 +399,7 @@ public class CardLayoutFrame extends JFrame {
         volumePanel.add(volumeBar);
         buttonPanel.add(volumePanel);
 
-        JLabel textSizeSliderLabel = createLabel("Text Size", iconLibrary.get("textSize"), defaultFontBold);
+        JLabel textSizeSliderLabel = createLabel("Text Size", iconLibrary.get("textSize.png"), defaultFontBold);
         buttonPanel.add(textSizeSliderLabel);
 
         JPanel textSizePanel = new JPanel(new GridLayout(1,1));
@@ -416,7 +420,7 @@ public class CardLayoutFrame extends JFrame {
         }
         settingsPanel.add(buttonPanel, BorderLayout.CENTER);
 
-        settingsBackButton = createPrimaryButton("Return", iconLibrary.get("return"), new Color(146, 146, 219));
+        settingsBackButton = createPrimaryButton("Return", iconLibrary.get("return.png"), new Color(146, 146, 219));
         settingsBackButton.addActionListener(handler);
         settingsPanel.add(settingsBackButton, BorderLayout.SOUTH);
 
@@ -430,7 +434,7 @@ public class CardLayoutFrame extends JFrame {
     // Credits Panel
     // credits to websites and tools used with links
     private void createCreditsPanel() {
-        creditsPanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        creditsPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel titlePanel = createTitlePanel("Credits", new Color(70,45,180));
         creditsPanel.add(titlePanel, BorderLayout.NORTH);
@@ -462,7 +466,7 @@ public class CardLayoutFrame extends JFrame {
         textPanel.add(textArea);
         creditsPanel.add(textPanel, BorderLayout.CENTER);
 
-        creditsBackButton = createPrimaryButton("Return", iconLibrary.get("return"), new Color(146, 146, 219));
+        creditsBackButton = createPrimaryButton("Return", iconLibrary.get("return.png"), new Color(146, 146, 219));
         creditsBackButton.addActionListener(handler);
         creditsPanel.add(creditsBackButton, BorderLayout.SOUTH);
 
@@ -472,7 +476,7 @@ public class CardLayoutFrame extends JFrame {
     // Username Panel
     // Allows user to save their username and start the game
     private void createUsernamePanel() {
-        usernamePanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        usernamePanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel menuButtonPanel = new JPanel(new GridBagLayout());
         menuButtonPanel.setOpaque(false);
@@ -522,7 +526,7 @@ public class CardLayoutFrame extends JFrame {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         menuButtonPanel.add(inputField, gbc);
 
-        usernameButton = createPrimaryButton("Save Name", iconLibrary.get("save"), new Color(225,185,0));
+        usernameButton = createPrimaryButton("Save Name", iconLibrary.get("save.png"), new Color(225,185,0));
         gbc.gridx = 5;
         gbc.gridwidth = 3;
         gbc.weightx = 0;
@@ -533,7 +537,7 @@ public class CardLayoutFrame extends JFrame {
 
         // Play button
         JPanel buttonPanel = new JPanel(new BorderLayout());
-        playButton = createPrimaryButton("Play", iconLibrary.get("play"), new Color(0,255,189));
+        playButton = createPrimaryButton("Play", iconLibrary.get("play.png"), new Color(0,255,189));
         buttonPanel.add(playButton, BorderLayout.CENTER);
 
         // Error prompt
@@ -557,10 +561,10 @@ public class CardLayoutFrame extends JFrame {
     // Allows user to choose from a number of quizes
     private void createChooseQuizPanel() {
         // Load all quiz names first
-        QuestionLoader quizNameLoader = new QuestionLoader();
+        FileLoader quizNameLoader = new FileLoader();
         quizNames = quizNameLoader.getQuizNames();
 
-        chooseQuizPanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        chooseQuizPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel titlePanel =  createTitlePanel("Choose a Quiz", new Color(0,219,100));
         chooseQuizPanel.add(titlePanel, BorderLayout.NORTH);
@@ -578,6 +582,12 @@ public class CardLayoutFrame extends JFrame {
                 quizSelectButtons.get(i).setBackground(getQuizButtonColor(i));
                 quizSelectButtons.get(i).addActionListener(new QuizSelectButtonHandler(i));
             }
+            else if (i == currentNumberOfQuizes) {
+                quizSelectButtons.get(i).setVisible(true);
+                quizSelectButtons.get(i).setIcon(iconLibrary.get("plus.png"));
+                quizSelectButtons.get(i).setBackground(getQuizButtonColor(i));
+                quizSelectButtons.get(i).addActionListener(new QuizSelectButtonHandler(i));
+            }
             else {
                 quizSelectButtons.get(i).setVisible(false);
             }
@@ -591,7 +601,7 @@ public class CardLayoutFrame extends JFrame {
     // Game Panel
     // User plays the quizes with questions and four choices
     private void createGamePanel() {
-        gamePanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        gamePanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel menuButtonPanel = new JPanel(new GridBagLayout());
         menuButtonPanel.setOpaque(false);
@@ -609,7 +619,7 @@ public class CardLayoutFrame extends JFrame {
         menuLabel.setBorder(blackLineBorder);
         menuLabel.setHorizontalAlignment(SwingConstants.LEFT);
 
-        timerLabel = createLabel("Time: " + timePerQuestions.get(currentQuizIdx), iconLibrary.get("alarm"), largeFontBold);
+        timerLabel = createLabel("Time: " + timePerQuestions.get(currentQuizIdx), iconLibrary.get("alarm.png"), largeFontBold);
         timerLabel.setOpaque(true);
         timerLabel.setBackground(new Color(109,155,81));
         timerLabel.setBorder(blackLineBorder);
@@ -628,12 +638,12 @@ public class CardLayoutFrame extends JFrame {
         gbc.gridwidth = 1;
         gbc.weightx = 0;
 
-        menuSettingsButton = createMenuButton(iconLibrary.get("cog"));
+        menuSettingsButton = createMenuButton(iconLibrary.get("cog.png"));
         gbc.gridx = 5;
         menuButtonPanel.add(menuSettingsButton, gbc);
 
-        muteCheckBox = new JCheckBox(iconLibrary.get("speaker"), false);
-        muteCheckBox.setSelectedIcon(iconLibrary.get("speakerOff"));
+        muteCheckBox = new JCheckBox(iconLibrary.get("speaker.png"), false);
+        muteCheckBox.setSelectedIcon(iconLibrary.get("speakerOff.png"));
         muteCheckBox.setFocusPainted(false);
         muteCheckBox.setBorder(BorderFactory.createCompoundBorder(blackLineBorder, raisedBevelBorder));
         muteCheckBox.setBorderPainted(true);
@@ -642,7 +652,7 @@ public class CardLayoutFrame extends JFrame {
         gbc.gridx = 6;
         menuButtonPanel.add(muteCheckBox, gbc);
 
-        skipQuizButton = createMenuButton(iconLibrary.get("truce"));
+        skipQuizButton = createMenuButton(iconLibrary.get("truce.png"));
         gbc.gridx = 7;
         menuButtonPanel.add(skipQuizButton, gbc);
 
@@ -694,7 +704,7 @@ public class CardLayoutFrame extends JFrame {
     }
 
     private void createAnswerCheckPanel() {
-        answerCheckPanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        answerCheckPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         feedbackPanel = createTitlePanel("", null);
         feedbackLabel = createLabel("", null, titleFontBold);
@@ -706,12 +716,12 @@ public class CardLayoutFrame extends JFrame {
     }
 
     private void createResultPanel() {
-        resultPanel = new ImagePanel(imageLibrary.get("backgroundPattern"),  new BorderLayout(10,10), bigGapBorder);
+        resultPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
 
         JPanel titlePanel = createTitlePanel("Results!", new Color(0,219,100));
         resultPanel.add(titlePanel, BorderLayout.NORTH);
 
-        restartButton = createPrimaryButton("Restart!", iconLibrary.get("cycle"), new Color(0, 146, 219));
+        restartButton = createPrimaryButton("Restart!", iconLibrary.get("cycle.png"), new Color(0, 146, 219));
         resultPanel.add(restartButton, BorderLayout.SOUTH);
 
         JPanel scorePanel = new JPanel(new GridLayout(0, 3));
@@ -773,11 +783,11 @@ public class CardLayoutFrame extends JFrame {
                 timerLabel.setText("Time: " + secondsRemaining);
                 if (secondsRemaining <= 5) {
                     timerLabel.setForeground(Color.RED);
-                    timerLabel.setIcon(iconLibrary.get("alarmRed"));
+                    timerLabel.setIcon(iconLibrary.get("alarmRed.png"));
                 }
                 else {
                     timerLabel.setForeground(Color.WHITE);
-                    timerLabel.setIcon(iconLibrary.get("alarm"));
+                    timerLabel.setIcon(iconLibrary.get("alarm.png"));
                 }
                 if (Objects.equals(panelHistory.peek(), "S")) {
                     cardLayout.show(cardPanel, "S");
@@ -792,7 +802,7 @@ public class CardLayoutFrame extends JFrame {
     private void timeExpired() {
         musicPlayer.playSound("alarm");
         feedbackLabel.setText("Time's Up!");
-        feedbackLabel.setIcon(iconLibrary.get("alarm"));
+        feedbackLabel.setIcon(iconLibrary.get("alarm.png"));
         feedbackPanel.setBackground(Color.BLUE);
         cardLayout.show(cardPanel, "A");
 
@@ -831,13 +841,13 @@ public class CardLayoutFrame extends JFrame {
             musicPlayer.playSound("correct");
             points += (int) (((float) secondsRemaining / (float) timePerQuestions.get(currentQuizIdx)) * 100.0);
             feedbackLabel.setText("Correct!");
-            feedbackLabel.setIcon(iconLibrary.get("check"));
+            feedbackLabel.setIcon(iconLibrary.get("check.png"));
             feedbackPanel.setBackground(Color.GREEN);
             cardLayout.show(cardPanel, "A");
         } else {
             musicPlayer.playSound("wrong");
             feedbackLabel.setText("Incorrect!");
-            feedbackLabel.setIcon(iconLibrary.get("cross"));
+            feedbackLabel.setIcon(iconLibrary.get("cross.png"));
             feedbackPanel.setBackground(Color.RED);
             cardLayout.show(cardPanel, "A");
         }
@@ -1059,34 +1069,6 @@ public class CardLayoutFrame extends JFrame {
         timer.setRepeats(false);
         if (method == 1) {
             timer.start();
-        }
-    }
-}
-
-class ImagePanel extends JPanel {
-    private Image backgroundImage;
-    private int offset = 0;
-
-    public ImagePanel(Image backgroundImage, LayoutManager layoutManager, Border border) {
-        this.setLayout(layoutManager);
-        this.setBorder(border);
-        this.backgroundImage = backgroundImage;
-        Timer moveTimer = new Timer(16, e -> {
-            offset = offset - 2;
-            if (offset < -375) {
-                offset = 0;
-            }
-            repaint();
-        });
-        moveTimer.start();
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        if (backgroundImage != null) {
-            g.drawImage(backgroundImage, offset, 0, Main.frameWidth+400, Main.frameHeight+400, this);
-            g.drawImage(backgroundImage, offset+Main.frameWidth+300, -26, Main.frameWidth+400, Main.frameHeight+400, this);
         }
     }
 }

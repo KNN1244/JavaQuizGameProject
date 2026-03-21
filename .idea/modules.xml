@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/QuizGameMiniProject.iml" filepath="$PROJECT_DIR$/QuizGameMiniProject.iml" />
+      <module fileurl="file://$PROJECT_DIR$/QuizGameServerClient.iml" filepath="$PROJECT_DIR$/QuizGameServerClient.iml" />
     </modules>
   </component>
 </project>
