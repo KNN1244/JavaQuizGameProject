@@ -1,6 +1,5 @@
 {
   "quizName": "DMV Practice",
-  "timePerQuestion": 30,
   "questions": [
     {
       "question": "What does a flashing red traffic light signify?",
@@ -11,7 +10,8 @@
         "Slow down and prepare to stop"
       ],
       "answer": 3,
-      "image": "images/flashing_red_light.png"
+      "image": "images/flashing_red_light.png",
+      "time": 30
     },
     {
       "question": "When approaching a school zone where children are present, the speed limit is typically:",
@@ -22,7 +22,8 @@
         "50 mph"
       ],
       "answer": 2,
-      "image": "images/school_zone_sign.png"
+      "image": "images/school_zone_sign.png",
+      "time": 30
     },
     {
       "question": "This sign means:",
@@ -33,7 +34,8 @@
         "Stop sign ahead"
       ],
       "answer": 1,
-      "image": "images/yield_sign_triangle.png"
+      "image": "images/yield_sign_triangle.png",
+      "time": 30
     },
     {
       "question": "You are driving on a freeway behind a large truck. You should drive:",
@@ -44,7 +46,8 @@
         "In the truck's blind spot to stay out of the way"
       ],
       "answer": 2,
-      "image": "images/truck_following_distance.png"
+      "image": "images/truck_following_distance.png",
+      "time": 30
     },
     {
       "question": "A solid yellow line next to a broken yellow line means that vehicles:",
@@ -55,7 +58,8 @@
         "Next to the solid line may pass"
       ],
       "answer": 3,
-      "image": "images/road_marking_solid_broken_yellow.png"
+      "image": "images/road_marking_solid_broken_yellow.png",
+      "time": 30
     },
     {
       "question": "What should you do if your vehicle starts to hydroplane?",
@@ -66,7 +70,8 @@
         "Accelerate to regain traction"
       ],
       "answer": 3,
-      "image": "images/car_hydroplaning_rain.png"
+      "image": "images/car_hydroplaning_rain.png",
+      "time": 30
     },
     {
       "question": "When parking uphill on a two-way street with a curb, your front wheels should be:",
@@ -77,7 +82,8 @@
         "Turned any direction as long as the brake is on"
       ],
       "answer": 1,
-      "image": "images/uphill_parking_curb_wheels.png"
+      "image": "images/uphill_parking_curb_wheels.png",
+      "time": 30
     },
     {
       "question": "You must notify the DMV within 5 days if you:",
@@ -88,7 +94,8 @@
         "Get a flat tire"
       ],
       "answer": 2,
-      "image": "images/vehicle_transfer_document.png"
+      "image": "images/vehicle_transfer_document.png",
+      "time": 30
     },
     {
       "question": "Which of these is true about slippery roads?",
@@ -99,7 +106,8 @@
         "Heavy rain makes the road less slippery than light rain"
       ],
       "answer": 3,
-      "image": "images/wet_road_surface.png"
+      "image": "images/wet_road_surface.png",
+      "time": 30
     },
     {
       "question": "A white painted curb means:",
@@ -110,7 +118,8 @@
         "No stopping or parking"
       ],
       "answer": 3,
-      "image": "images/white_painted_curb.png"
+      "image": "images/white_painted_curb.png",
+      "time": 30
     }
   ]
 }

@@ -11,21 +11,21 @@ import java.util.List;
 
 public class CardLayoutFrame extends JFrame {
     // General Variables
-    private JPanel cardPanel;
-    private CardLayout cardLayout;
-    private ButtonHandler handler;
-    private MouseActionListener barDragHandler;
-    private GridBagConstraints gbc;
-    private Stack<String> panelHistory = new Stack<>();
-    private Timer gameTimer;
+    private final JPanel cardPanel;
+    private final CardLayout cardLayout;
+    private final ButtonHandler handler;
+    private final MouseActionListener barDragHandler;
+    private final GridBagConstraints gbc;
+    private final Stack<String> panelHistory = new Stack<>();
+    private final Timer gameTimer;
     private final int maxNumberOfQuizes = 16;
     public int currentNumberOfQuizes = 4;
 
-    private List<JComponent> scalableComponentList = new ArrayList<>();
+    private final List<JComponent> scalableComponentList = new ArrayList<>();
 
     // File Paths
-    private String iconPath = "src/quizGame/resources/icons";
-    private String imagePath = "src/quizGame/resources/images";
+    private final String iconPath = "src/quizGame/resources/icons";
+    private final String imagePath = "src/quizGame/resources/images";
 
     // General Panel Buttons
     private JButton startButton;
@@ -34,10 +34,8 @@ public class CardLayoutFrame extends JFrame {
     private JButton settingsBackButton;
     private JButton creditsButton;
     private JButton creditsBackButton;
-    private JButton usernameButton;
-    private JButton playButton;
-    private List<JButton> quizSelectButtons = new ArrayList<>();
-    private JButton[] answerButtons = new JButton[4];
+    private final List<JButton> quizSelectButtons = new ArrayList<>();
+    private final JButton[] answerButtons = new JButton[4];
     private JButton skipQuizButton;
     private JButton restartButton;
 
@@ -85,14 +83,14 @@ public class CardLayoutFrame extends JFrame {
     private Border rainbowBorder;
 
     // Images and Icons
-    private List<String> imageNames;
-    private List<String> iconNames;
-    private int iconWidth = 36;
-    private int iconHeight = 36;
+    private final List<String> imageNames;
+    private final List<String> iconNames;
+    private final int iconWidth = 36;
+    private final int iconHeight = 36;
     // Use a Map to store the original Image objects for scaling later
-    private Map<String, Image> imageLibrary = new HashMap<>();
-    private Map<String, ImageIcon> iconLibrary = new HashMap<>();
-    private Map<Object, Image> originalImages = new HashMap<>();
+    private final Map<String, Image> imageLibrary = new HashMap<>();
+    private final Map<String, ImageIcon> iconLibrary = new HashMap<>();
+    private final Map<Object, Image> originalImages = new HashMap<>();
 
     // Username Panel variables
     private JPanel errorPromptPanel;
@@ -103,23 +101,23 @@ public class CardLayoutFrame extends JFrame {
 
     // Result Panel variables
     private final int maxPastResults = 10;
-    private List<JLabel> pastQuizLabels = new ArrayList<>();
-    private List<JLabel> pastUsernameLabels = new ArrayList<>();
-    private List<JLabel> pastScoreLabels = new ArrayList<>();
+    private final List<JLabel> pastQuizLabels = new ArrayList<>();
+    private final List<JLabel> pastUsernameLabels = new ArrayList<>();
+    private final List<JLabel> pastScoreLabels = new ArrayList<>();
     private int pastPlays = 0;
-    private List<Integer> pastScores;
-    private List<String> pastUserNames;
-    private List<Integer> pastQuizes;
+    private final List<Integer> pastScores;
+    private final List<String> pastUserNames;
+    private final List<Integer> pastQuizes;
     private int points = 0;
 
     // Game Panel variables
     private int currentQuestionIdx;
     private int currentQuizIdx;
     private JLabel timerLabel;
-    private List<List<List<String>>> questionPairs;
-    private List<List<Integer>> correctAnswers;
+    private final List<List<List<String>>> questionPairs;
+    private final List<List<Integer>> correctAnswers;
     private List<String> quizNames;
-    private List<Integer> timePerQuestions;
+    private final List<Integer> timePerQuestions;
     private int secondsRemaining;
     private Timer timerLabelUpdater;
 
@@ -128,7 +126,15 @@ public class CardLayoutFrame extends JFrame {
     private JLabel feedbackLabel;
 
     // Music Player variables
-    private MusicPlayer musicPlayer;
+    private final MusicPlayer musicPlayer;
+
+    private boolean isRegisterMode = false;
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+    private JLabel confirmLabel;
+    private JPasswordField confirmPasswordField;
+    private JButton authButton;
+    private JButton switchModeButton;
 
     // Main Constructor method
     public CardLayoutFrame() {
@@ -155,14 +161,6 @@ public class CardLayoutFrame extends JFrame {
         loadAllIcons();
         loadAllImages();
 
-        // load all quizes to speed up program later
-        for (int i = 0; i < currentNumberOfQuizes; i++) {
-            questionsLoader.readJSONFile(i + 1);
-            questionPairs.add(questionsLoader.questionPairs);
-            correctAnswers.add(questionsLoader.correctAnswers);
-            timePerQuestions.add(questionsLoader.timePerQuestion);
-        }
-
         gameTimer = new Timer(1000, e -> timeExpired());
         gameTimer.setRepeats(false);
 
@@ -174,8 +172,7 @@ public class CardLayoutFrame extends JFrame {
         createWelcomePanel();
         createSettingsPanel();
         createCreditsPanel();
-        createUsernamePanel();
-        createChooseQuizPanel();
+        createAuthPanel();
         createGamePanel();
         createAnswerCheckPanel();
         createResultPanel();
@@ -215,7 +212,7 @@ public class CardLayoutFrame extends JFrame {
     }
 
     private void updateComponentSizes() {
-        float fontSize = 24;
+        float fontSize;
         // Update all Labels
         for (JComponent component : scalableComponentList) {
             // dynamically adjust font size based on font names
@@ -473,129 +470,125 @@ public class CardLayoutFrame extends JFrame {
         cardPanel.add(creditsPanel, "C");
     }
 
-    // Username Panel
-    // Allows user to save their username and start the game
-    private void createUsernamePanel() {
-        usernamePanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
+    private void createAuthPanel() {
+        JPanel authPanel = new ImagePanel(
+                imageLibrary.get("backgroundPattern.png"),
+                new BorderLayout(10,10),
+                bigGapBorder
+        );
 
-        JPanel menuButtonPanel = new JPanel(new GridBagLayout());
-        menuButtonPanel.setOpaque(false);
-        //menuButtonPanel.setBackground(new Color(109,155,81));
-        int gap = 10;
-        gbc.insets = new Insets(gap, gap, gap, gap);
-        /*
-        gbc.gridy = 0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        // Title
+        JLabel titleLabel = createLabel("Login", null, largeFontBold);
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        authPanel.add(titleLabel, BorderLayout.NORTH);
 
-        // Menu Label (spans 5 columns)
-        menuLabel = createLabel("Menu", null, largeFontBold);
-        menuLabel.setBackground(new Color(109,155,81));
-        menuLabel.setBorder(lineBorder);
-        menuLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        // Center form
+        JPanel formPanel = createFormPanel();
+        authPanel.add(formPanel, BorderLayout.CENTER);
 
-        gbc.gridx = 0;
-        gbc.gridwidth = 5;
-        gbc.weightx = 1.0;
-        menuButtonPanel.add(menuLabel, gbc);
+        // Bottom buttons
+        JPanel bottomPanel = createAuthButtons();
+        authPanel.add(bottomPanel, BorderLayout.SOUTH);
 
-        // Buttons
-        gbc.gridwidth = 1;
-        gbc.weightx = 0;
-
-        settingsButton = createMenuButton(cogIcon);
-        gbc.gridx = 5;
-        menuButtonPanel.add(settingsButton, gbc);
-
-        muteButton = createMenuButton(speakerOffIcon);
-        gbc.gridx = 6;
-        menuButtonPanel.add(muteButton, gbc);
-
-        backButton = createMenuButton(returnArrowIcon);
-        backButton.setFont(defaultFontBold);
-        gbc.gridx = 7;
-        menuButtonPanel.add(backButton, gbc);
-        */
-        inputField = new JTextField("Enter a username");
-        inputField.setFont(defaultFontPlain);
-        inputField.setBackground(Color.WHITE);
-        inputField.setBorder(BorderFactory.createCompoundBorder(blackLineBorder, bigGapBorder));
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.gridwidth = 5;
-        gbc.weightx = 1.0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        menuButtonPanel.add(inputField, gbc);
-
-        usernameButton = createPrimaryButton("Save Name", iconLibrary.get("save.png"), new Color(225,185,0));
-        gbc.gridx = 5;
-        gbc.gridwidth = 3;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        menuButtonPanel.add(usernameButton, gbc);
-
-        usernamePanel.add(menuButtonPanel, BorderLayout.NORTH);
-
-        // Play button
-        JPanel buttonPanel = new JPanel(new BorderLayout());
-        playButton = createPrimaryButton("Play", iconLibrary.get("play.png"), new Color(0,255,189));
-        buttonPanel.add(playButton, BorderLayout.CENTER);
-
-        // Error prompt
-        errorPromptPanel = new JPanel(new BorderLayout());
-        errorPromptLabel = createLabel("", null, defaultFontBold);
-        errorPromptPanel.setVisible(false);
-        errorPromptPanel.setBorder(blackLineBorder);
-        errorPromptPanel.add(errorPromptLabel, BorderLayout.CENTER);
-
-        usernamePanel.add(errorPromptPanel, BorderLayout.CENTER);
-        usernamePanel.add(buttonPanel, BorderLayout.SOUTH);
-
-        usernameButton.addActionListener(handler);
-        playButton.addActionListener(handler);
-        inputField.addActionListener(handler);
-
-        cardPanel.add(usernamePanel, "U");
+        cardPanel.add(authPanel, "AUTH");
     }
 
-    // Quiz Choosing Panel
-    // Allows user to choose from a number of quizes
-    private void createChooseQuizPanel() {
-        // Load all quiz names first
-        FileLoader quizNameLoader = new FileLoader();
-        quizNames = quizNameLoader.getQuizNames();
+    private JPanel createFormPanel() {
+        JPanel panel = new JPanel();
+        panel.setOpaque(false);
+        panel.setLayout(new GridBagLayout());
 
-        chooseQuizPanel = new ImagePanel(imageLibrary.get("backgroundPattern.png"),  new BorderLayout(10,10), bigGapBorder);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10,10,10,10);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1.0;
 
-        JPanel titlePanel =  createTitlePanel("Choose a Quiz", new Color(0,219,100));
-        chooseQuizPanel.add(titlePanel, BorderLayout.NORTH);
+        int y = 0;
 
-        JPanel quizSelectButtonsPanel = new JPanel(new GridLayout(4,4,10,10));
-        quizSelectButtonsPanel.setBackground(new Color(160,0,160, 128));
-        quizSelectButtonsPanel.setBorder(BorderFactory.createCompoundBorder(blackLineBorder, smallGapBorder));
+        // Username
+        gbc.gridx = 0; gbc.gridy = y;
+        panel.add(createLabel("Username:", null, defaultFontBold), gbc);
 
-        for (int i = 0; i < maxNumberOfQuizes; i++) {
-            quizSelectButtons.add(createPrimaryButton("", null, null));
+        usernameField = createTextField();
+        gbc.gridy = ++y;
+        panel.add(usernameField, gbc);
 
-            if (i < currentNumberOfQuizes) {
-                quizSelectButtons.get(i).setVisible(true);
-                quizSelectButtons.get(i).setText(quizNames.get(i));
-                quizSelectButtons.get(i).setBackground(getQuizButtonColor(i));
-                quizSelectButtons.get(i).addActionListener(new QuizSelectButtonHandler(i));
-            }
-            else if (i == currentNumberOfQuizes) {
-                quizSelectButtons.get(i).setVisible(true);
-                quizSelectButtons.get(i).setIcon(iconLibrary.get("plus.png"));
-                quizSelectButtons.get(i).setBackground(getQuizButtonColor(i));
-                quizSelectButtons.get(i).addActionListener(new QuizSelectButtonHandler(i));
-            }
-            else {
-                quizSelectButtons.get(i).setVisible(false);
-            }
-            quizSelectButtonsPanel.add(quizSelectButtons.get(i));
-        }
-        chooseQuizPanel.add(quizSelectButtonsPanel, BorderLayout.CENTER);
+        // Password
+        gbc.gridy = ++y;
+        panel.add(createLabel("Password:", null, defaultFontBold), gbc);
 
-        cardPanel.add(chooseQuizPanel, "Q");
+        passwordField = createPasswordField();
+        gbc.gridy = ++y;
+        panel.add(passwordField, gbc);
+
+        // Confirm Password (hidden initially)
+        gbc.gridy = ++y;
+        confirmLabel = createLabel("Confirm Password:", null, defaultFontBold);
+        panel.add(confirmLabel, gbc);
+
+        confirmPasswordField = createPasswordField();
+        gbc.gridy = ++y;
+        panel.add(confirmPasswordField, gbc);
+
+        confirmLabel.setVisible(false);
+        confirmPasswordField.setVisible(false);
+
+        return panel;
+    }
+
+    private JPanel createAuthButtons() {
+        JPanel panel = new JPanel(new GridLayout(2,1,10,10));
+        panel.setOpaque(false);
+
+        // Main action button
+        authButton = createPrimaryButton("Login", iconLibrary.get("login.png"), new Color(0,200,255));
+
+        // Switch mode button
+        switchModeButton = new JButton("Create Account");
+        switchModeButton.setFocusPainted(false);
+        switchModeButton.setBorder(buttonBorder);
+
+        panel.add(authButton);
+        panel.add(switchModeButton);
+
+        // Error panel
+        errorPromptPanel = new JPanel(new BorderLayout());
+        errorPromptPanel.setBorder(blackLineBorder);
+        errorPromptLabel = createLabel("", null, defaultFontBold);
+        errorPromptPanel.add(errorPromptLabel, BorderLayout.CENTER);
+        errorPromptPanel.setVisible(false);
+
+        panel.add(errorPromptPanel);
+
+        // Listeners
+        authButton.addActionListener(handler);
+        switchModeButton.addActionListener(handler);
+
+        return panel;
+    }
+
+    private JTextField createTextField() {
+        JTextField field = new JTextField();
+        field.setFont(defaultFontPlain);
+        field.setBorder(BorderFactory.createCompoundBorder(blackLineBorder, bigGapBorder));
+        return field;
+    }
+
+    private JPasswordField createPasswordField() {
+        JPasswordField field = new JPasswordField();
+        field.setFont(defaultFontPlain);
+        field.setBorder(BorderFactory.createCompoundBorder(blackLineBorder, bigGapBorder));
+        return field;
+    }
+
+    private void toggleMode() {
+        isRegisterMode = !isRegisterMode;
+
+        confirmLabel.setVisible(isRegisterMode);
+        confirmPasswordField.setVisible(isRegisterMode);
+
+        authButton.setText(isRegisterMode ? "Register" : "Login");
+        switchModeButton.setText(isRegisterMode ? "Back to Login" : "Create Account");
     }
 
     // Game Panel
@@ -619,7 +612,11 @@ public class CardLayoutFrame extends JFrame {
         menuLabel.setBorder(blackLineBorder);
         menuLabel.setHorizontalAlignment(SwingConstants.LEFT);
 
-        timerLabel = createLabel("Time: " + timePerQuestions.get(currentQuizIdx), iconLibrary.get("alarm.png"), largeFontBold);
+        if (timePerQuestions.size() == 0) {
+            timerLabel = createLabel("Time: " + 0, iconLibrary.get("alarm.png"), largeFontBold);
+        } else {
+            timerLabel = createLabel("Time: " + timePerQuestions.get(currentQuizIdx), iconLibrary.get("alarm.png"), largeFontBold);
+        }
         timerLabel.setOpaque(true);
         timerLabel.setBackground(new Color(109,155,81));
         timerLabel.setBorder(blackLineBorder);
@@ -858,7 +855,7 @@ public class CardLayoutFrame extends JFrame {
     }
 
     private class QuizSelectButtonHandler implements ActionListener {
-        private int index;
+        private final int index;
 
         public QuizSelectButtonHandler(int index) { this.index = index; }
 
@@ -886,7 +883,7 @@ public class CardLayoutFrame extends JFrame {
     }
 
     private class AnswerButtonHandler implements ActionListener {
-        private int index;
+        private final int index;
 
         public AnswerButtonHandler(int index) { this.index = index; }
 
@@ -938,14 +935,11 @@ public class CardLayoutFrame extends JFrame {
                     panelHistory.push("W");
                 }
             }
-            else if (event.getSource() == inputField) {
-                handleUsernameSubmit(2);
+            else if (event.getSource() == authButton) {
+                handleAuthSubmit();
             }
-            else if (event.getSource() == usernameButton) {
-                handleUsernameSubmit(0);
-            }
-            else if (event.getSource() == playButton) {
-                handleUsernameSubmit(1);
+            else if (event.getSource() == switchModeButton) {
+                toggleMode();
             }
             else if (event.getSource() == muteCheckBox) {
                 if (muteCheckBox.isSelected()) {
@@ -1043,32 +1037,75 @@ public class CardLayoutFrame extends JFrame {
         return Color.getHSBColor(hue, saturation, brightness);
     }
 
-    private void handleUsernameSubmit(int method) {
-        userName = inputField.getText().trim();
+    private void handleAuthSubmit(int method) {
+        String username = usernameField.getText().trim();
+        String password = new String(passwordField.getPassword()).trim();
+        String confirmPassword = new String(confirmPasswordField.getPassword()).trim();
+
         errorPromptPanel.setVisible(true);
 
-        if (userName.isEmpty() || userName.equals("Enter a username") || userName.equals("John Doe")) {
-            musicPlayer.playSound("error");
-            errorPromptLabel.setText("Please enter a username.");
-            errorPromptPanel.setBackground(Color.RED);
-            cardLayout.show(cardPanel, "U");
+        // ===== LOCAL VALIDATION =====
+        if (username.isEmpty()) {
+            showError("Please enter a username.");
             return;
         }
-        musicPlayer.playSound("success");
-        errorPromptLabel.setText("Welcome " + userName + "!");
-        errorPromptPanel.setBackground(Color.GREEN);
-        cardLayout.show(cardPanel, "U");
-        // Delay before switching panel
-        // method 0 = usernameButton pressed
-        // method 1 = palyButton pressed
-        // method 3 = pressed enter in the inputField
-        Timer timer = new Timer(500, e -> {
-            cardLayout.show(cardPanel, "Q");
-            panelHistory.push("Q");
-        });
-        timer.setRepeats(false);
-        if (method == 1) {
-            timer.start();
+
+        if (password.isEmpty()) {
+            showError("Please enter a password.");
+            return;
         }
+
+        if (isRegisterMode && !password.equals(confirmPassword)) {
+            showError("Passwords do not match.");
+            return;
+        }
+
+        // ===== BUILD REQUEST =====
+        AuthRequest request = new AuthRequest(
+                isRegisterMode ? "REGISTER" : "LOGIN",
+                username,
+                password
+        );
+
+        // Optional: show loading state
+        authButton.setEnabled(false);
+        errorPromptLabel.setText("Connecting...");
+        errorPromptPanel.setBackground(Color.GRAY);
+
+        // ===== SEND TO SERVER =====
+        client.sendAuthRequest(request, response -> {
+            SwingUtilities.invokeLater(() -> {
+                authButton.setEnabled(true);
+
+                if (response.isSuccess()) {
+                    musicPlayer.playSound("success");
+
+                    errorPromptLabel.setText("Welcome " + username + "!");
+                    errorPromptPanel.setBackground(Color.GREEN);
+
+                    Timer timer = new Timer(500, e -> {
+                        cardLayout.show(cardPanel, "G");
+                        panelHistory.push("G");
+                    });
+                    timer.setRepeats(false);
+
+                    if (method == 1) {
+                        timer.start();
+                    }
+
+                } else {
+                    musicPlayer.playSound("error");
+                    errorPromptLabel.setText(response.getMessage());
+                    errorPromptPanel.setBackground(Color.RED);
+                }
+            });
+        });
     }
+
+    private void showError(String message) {
+        musicPlayer.playSound("error");
+        errorPromptLabel.setText(message);
+        errorPromptPanel.setBackground(Color.RED);
+    }
+
 }

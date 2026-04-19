@@ -1,6 +1,5 @@
 {
   "quizName": "Solar System",
-  "timePerQuestion": 40,
   "questions": [
     {
       "question": "Which planet is the largest in our solar system?",
@@ -11,7 +10,8 @@
         "Uranus"
       ],
       "answer": 3,
-      "image": "images/jupiter_size_comparison.png"
+      "image": "images/jupiter_size_comparison.png",
+      "time": 40
     },
     {
       "question": "Which planet is known for its prominent and complex ring system?",
@@ -22,7 +22,8 @@
         "Jupiter"
       ],
       "answer": 2,
-      "image": "images/saturn_rings.png"
+      "image": "images/saturn_rings.png",
+      "time": 40
     },
     {
       "question": "What is the smallest planet in the solar system?",
@@ -33,7 +34,8 @@
         "Pluto"
       ],
       "answer": 1,
-      "image": "images/mercury_planet.png"
+      "image": "images/mercury_planet.png",
+      "time": 40
     },
     {
       "question": "Which planet is often called Earth's twin due to its similar size?",
@@ -44,7 +46,8 @@
         "Neptune"
       ],
       "answer": 3,
-      "image": "images/venus_surface.png"
+      "image": "images/venus_surface.png",
+      "time": 40
     },
     {
       "question": "Which planet has the Great Red Spot, a giant storm?",
@@ -55,7 +58,8 @@
         "Neptune"
       ],
       "answer": 1,
-      "image": "images/jupiter_great_red_spot.png"
+      "image": "images/jupiter_great_red_spot.png",
+      "time": 40
     },
     {
       "question": "Which planet is the farthest from the Sun?",
@@ -66,7 +70,8 @@
         "Pluto"
       ],
       "answer": 3,
-      "image": "images/neptune_blue_planet.png"
+      "image": "images/neptune_blue_planet.png",
+      "time": 40
     },
     {
       "question": "What planet is known as the 'Red Planet'?",
@@ -77,7 +82,8 @@
         "Mercury"
       ],
       "answer": 2,
-      "image": "images/mars_landscape.png"
+      "image": "images/mars_landscape.png",
+      "time": 40
     },
     {
       "question": "Which planet rotates on its side?",
@@ -88,7 +94,8 @@
         "Venus"
       ],
       "answer": 2,
-      "image": "images/uranus_tilt.png"
+      "image": "images/uranus_tilt.png",
+      "time": 40
     },
     {
       "question": "Which is the hottest planet in our solar system?",
@@ -99,7 +106,8 @@
         "Jupiter"
       ],
       "answer": 3,
-      "image": "images/venus_atmosphere.png"
+      "image": "images/venus_atmosphere.png",
+      "time": 40
     },
     {
       "question": "How many planets in our solar system are classified as gas giants?",
@@ -110,7 +118,8 @@
         "8"
       ],
       "answer": 2,
-      "image": "images/gas_giants_comparison.png"
+      "image": "images/gas_giants_comparison.png",
+      "time": 40
     }
   ]
 }

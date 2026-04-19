@@ -1,48 +1,63 @@
 package Server;
 
-
-import Server.Question;
-
 import javax.swing.*;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Server {
-    public static final int PORT = 42000;
+    public static final int PORT = 8081;
     public static final int queueLength = 10;
-    public static List<Question> questions = new ArrayList<>();
+    public static List<Quiz> quizzes = new ArrayList<>();
+    public static int numberOfQuizes = 4;
+    public static int currentQuizIdx = 0;
+    public static boolean startServer = true;
 
     public static void main(String[] args) throws IOException {
-        loadSampleQuestions();
-        System.out.println("Game Server started...");
+        System.out.println("Loading Quizzes...");
+        loadQuizzes();
 
+        System.out.println("Loading Frame...");
         ServerFrame frame = new ServerFrame();
         frame.setSize(800, 600);
-        frame.setTitle("Trivia Game_by Bryan");
+        frame.setTitle("Kaung's Quiz Game Server");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        try {
-            ServerSocket serverSocket = new ServerSocket(PORT, queueLength);
-            Socket socket = serverSocket.accept();
-            ClientHandler client = new ClientHandler(frame, socket, questions);
-            client.sendQuestionsReceiveAnswers();
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
+        System.out.println("Game Server starting...");
+        if (startServer) {
+            try {
+                Connection connection = DBConnection.getConnection();
+                ServerSocket serverSocket = new ServerSocket(PORT, queueLength);
+                System.out.println("Server is listening on port " + PORT);
+                Socket socket = serverSocket.accept();
+                System.out.println("Client connected: " + socket);
+                ClientHandler client = new ClientHandler(frame, socket, connection, quizzes.get(currentQuizIdx).getQuestions());
+                client.startIOStreams();
+                client.registerUser();
+                client.sendQuestionAndReceiveAnswers();
+                System.out.println("Game Server started!");
+            } catch (IOException e) {
+                e.printStackTrace();
+                System.out.println("IO exception on Server: " + e);
+            } catch (SQLException e) {
+                e.printStackTrace();
+                System.out.println("SQL exception on Server: " + e);
+            }
         }
     }
 
-    private static void loadSampleQuestions() {
-        questions.add(new Question("What is the capital of France?",
-                new String[]{"Paris", "London", "Berlin", "Rome"}, 0));
-        questions.add(new Question("Which planet is known as the Red Planet?",
-                new String[]{"Earth", "Venus", "Mars", "Jupiter"}, 2));
+    private static void loadQuizzes() {
+        FileLoader fileLoader = new FileLoader();
+        for (int i = 0; i < numberOfQuizes; i++) {
+            quizzes.add(fileLoader.loadQuiz(i));
+            System.out.println("Loaded Quiz " + i);
+        }
     }
-
 }
 
