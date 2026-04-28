@@ -2,124 +2,46 @@
   "quizName": "DMV Practice",
   "questions": [
     {
-      "question": "What does a flashing red traffic light signify?",
-      "choices": [
-        "Stop only if other cars are approaching",
-        "Yield to all traffic, then proceed",
-        "Stop completely, then proceed when safe",
-        "Slow down and prepare to stop"
-      ],
-      "answer": 3,
+      "question": "What does a flashing red light mean?",
+      "choices": ["Yield", "Stop", "Go faster", "Ignore"],
+      "answer": 2,
       "image": "images/flashing_red_light.png",
-      "time": 30
+      "time": 25
     },
     {
-      "question": "When approaching a school zone where children are present, the speed limit is typically:",
-      "choices": [
-        "15 mph",
-        "25 mph",
-        "35 mph",
-        "50 mph"
-      ],
+      "question": "Typical school zone speed limit?",
+      "choices": ["15 mph", "25 mph", "35 mph", "50 mph"],
       "answer": 2,
       "image": "images/school_zone_sign.png",
-      "time": 30
+      "time": 25
     },
     {
-      "question": "This sign means:",
-      "choices": [
-        "Yield the right of way",
-        "No U-turn allowed",
-        "Merge with oncoming traffic",
-        "Stop sign ahead"
-      ],
-      "answer": 1,
-      "image": "images/yield_sign_triangle.png",
-      "time": 30
-    },
-    {
-      "question": "You are driving on a freeway behind a large truck. You should drive:",
-      "choices": [
-        "Closer than you would behind a passenger car",
-        "Farther behind than you would for a passenger car",
-        "To the right side of the truck to see around it",
-        "In the truck's blind spot to stay out of the way"
-      ],
+      "question": "Driving behind a truck, you should:",
+      "choices": ["Stay close", "Stay farther back", "Drive in blind spot", "Honk"],
       "answer": 2,
       "image": "images/truck_following_distance.png",
-      "time": 30
+      "time": 25
     },
     {
-      "question": "A solid yellow line next to a broken yellow line means that vehicles:",
-      "choices": [
-        "In both directions may pass",
-        "In neither direction may pass",
-        "Next to the broken line may pass",
-        "Next to the solid line may pass"
-      ],
-      "answer": 3,
-      "image": "images/road_marking_solid_broken_yellow.png",
-      "time": 30
-    },
-    {
-      "question": "What should you do if your vehicle starts to hydroplane?",
-      "choices": [
-        "Slam on the brakes immediately",
-        "Turn the steering wheel sharply",
-        "Ease off the gas pedal and keep the wheel straight",
-        "Accelerate to regain traction"
-      ],
-      "answer": 3,
-      "image": "images/car_hydroplaning_rain.png",
-      "time": 30
-    },
-    {
-      "question": "When parking uphill on a two-way street with a curb, your front wheels should be:",
-      "choices": [
-        "Turned to the left (away from the curb)",
-        "Turned to the right (toward the curb)",
-        "Parallel to the curb",
-        "Turned any direction as long as the brake is on"
-      ],
-      "answer": 1,
-      "image": "images/uphill_parking_curb_wheels.png",
-      "time": 30
-    },
-    {
-      "question": "You must notify the DMV within 5 days if you:",
-      "choices": [
-        "Paint your car a different color",
-        "Sell or transfer your vehicle",
-        "Install a new stereo system",
-        "Get a flat tire"
-      ],
-      "answer": 2,
-      "image": "images/vehicle_transfer_document.png",
-      "time": 30
-    },
-    {
-      "question": "Which of these is true about slippery roads?",
-      "choices": [
-        "Shaded areas freeze last and thaw first",
-        "Overpasses and bridges do not freeze",
-        "The road is most slippery just after it starts to rain",
-        "Heavy rain makes the road less slippery than light rain"
-      ],
+      "question": "Road most slippery when?",
+      "choices": ["After hours of rain", "At night", "Just after rain starts", "Dry"],
       "answer": 3,
       "image": "images/wet_road_surface.png",
-      "time": 30
+      "time": 25
     },
     {
-      "question": "A white painted curb means:",
-      "choices": [
-        "Loading zone for freight only",
-        "Parking for disabled persons only",
-        "Loading zone for passengers or mail only",
-        "No stopping or parking"
-      ],
-      "answer": 3,
+      "question": "White curb means:",
+      "choices": ["No parking", "Passenger loading", "Disabled parking", "Freight only"],
+      "answer": 2,
       "image": "images/white_painted_curb.png",
-      "time": 30
+      "time": 25
+    },
+    {
+      "question": "If your car hydroplanes:",
+      "choices": ["Brake hard", "Turn sharply", "Ease off gas", "Accelerate"],
+      "answer": 3,
+      "image": "images/car_hydroplaning_rain.png",
+      "time": 25
     }
   ]
 }

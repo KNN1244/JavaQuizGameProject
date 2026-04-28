@@ -1,6 +1,7 @@
 package Server;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Question implements Serializable {
@@ -12,24 +13,41 @@ public class Question implements Serializable {
 
     public Question(String question, List<String> options, int correctIndex, String imagePath, int time) {
         this.question = question;
-        this.options = options;
+        this.options = new ArrayList<>(options);
         this.correctIndex = correctIndex;
         this.imagePath = imagePath;
         this.time = time;
     }
 
-    public void setOptions(List<String> options) { this.options = options; }
+    public Question copy() {
+        return new Question(question, new ArrayList<>(options), correctIndex, imagePath, time);
+    }
 
-    public void setCorrectIndex(int correctIndex) { this.correctIndex = correctIndex; }
+    public void setOptions(List<String> options) {
+        this.options = new ArrayList<>(options);
+    }
 
-    public String getQuestion() { return question; }
+    public void setCorrectIndex(int correctIndex) {
+        this.correctIndex = correctIndex;
+    }
 
-    public List<String> getOptions() { return options; }
+    public String getQuestion() {
+        return question;
+    }
 
-    public int getCorrectIndex() { return correctIndex; }
+    public List<String> getOptions() {
+        return new ArrayList<>(options);
+    }
 
-    public String getImagePath() { return imagePath; }
+    public int getCorrectIndex() {
+        return correctIndex;
+    }
 
-    public int getTime() { return time; }
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public int getTime() {
+        return time;
+    }
 }
-

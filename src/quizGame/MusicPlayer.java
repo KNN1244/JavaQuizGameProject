@@ -10,8 +10,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MusicPlayer {
-    private Clip backgroundMusic;
-    private Map<String, String> soundPaths = new HashMap<>();
+    private final Clip backgroundMusic;
+    private final Map<String, String> soundPaths = new HashMap<>();
     private int volume = 50; // 0–100
 
     public MusicPlayer() {

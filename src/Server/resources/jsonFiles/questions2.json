@@ -2,124 +2,88 @@
   "quizName": "Java Basics",
   "questions": [
     {
-      "question": "Which keyword is used to create a subclass in Java?",
-      "choices": [
-        "inherits",
-        "extends",
-        "implements",
-        "super"
-      ],
-      "answer": 2,
-      "image": "images/java_inheritance_diagram.png",
-      "time": 15
-    },
-    {
-      "question": "What is the correct way to declare a variable that cannot be changed (a constant)?",
-      "choices": [
-        "const int x = 10;",
-        "static int x = 10;",
-        "final int x = 10;",
-        "immutable int x = 10;"
-      ],
-      "answer": 3,
-      "image": "images/java_final_keyword.png",
-      "time": 15
-    },
-    {
-      "question": "Which data type is used to create a variable that should store text?",
-      "choices": [
-        "myString",
-        "string",
-        "String",
-        "Txt"
-      ],
-      "answer": 3,
-      "image": "images/java_string_declaration.png",
-      "time": 15
-    },
-    {
-      "question": "What is the entry point of any Java program?",
-      "choices": [
-        "public void start()",
-        "public static void main(String[] args)",
-        "private static void main()",
-        "void main()"
-      ],
-      "answer": 2,
-      "image": "images/java_main_method.png",
-      "time": 15
-    },
-    {
-      "question": "Which operator is used to compare two values for equality?",
-      "choices": [
-        "=",
-        "equals",
-        "==",
-        "is"
-      ],
-      "answer": 3,
-      "image": "images/java_comparison_operators.png",
-      "time": 15
-    },
-    {
-      "question": "How do you find the number of elements in an array named 'data'?",
-      "choices": [
-        "data.length",
-        "data.size()",
-        "data.count()",
-        "data.length()"
-      ],
+      "question": "Keyword to create a subclass?",
+      "choices": ["extends", "implements", "inherits", "super"],
       "answer": 1,
-      "image": "images/java_array_length.png",
+      "image": "",
       "time": 15
     },
     {
-      "question": "Which of these is NOT a primitive data type in Java?",
-      "choices": [
-        "int",
-        "boolean",
-        "double",
-        "Integer"
-      ],
-      "answer": 4,
-      "image": "images/java_primitives_vs_objects.png",
+      "question": "Constant keyword?",
+      "choices": ["const", "static", "final", "fixed"],
+      "answer": 3,
+      "image": "",
       "time": 15
     },
     {
-      "question": "What does the 'break' statement do in a loop?",
-      "choices": [
-        "Skips the current iteration",
-        "Exits the loop entirely",
-        "Restarts the loop",
-        "Pause the program"
-      ],
+      "question": "Text data type?",
+      "choices": ["string", "String", "text", "char[]"],
       "answer": 2,
-      "image": "images/java_break_statement.png",
+      "image": "",
       "time": 15
     },
     {
-      "question": "Which access modifier makes a member accessible only within its own class?",
-      "choices": [
-        "public",
-        "protected",
-        "private",
-        "default"
-      ],
-      "answer": 3,
-      "image": "images/java_access_modifiers.png",
+      "question": "Java entry point?",
+      "choices": ["start()", "main()", "run()", "init()"],
+      "answer": 2,
+      "image": "",
       "time": 15
     },
     {
-      "question": "Which method is used to return a string in all uppercase letters?",
-      "choices": [
-        "upperCase()",
-        "tostring()",
-        "toUpperCase()",
-        "changeUpper()"
-      ],
-      "answer": 3,
-      "image": "images/java_string_methods.png",
+      "question": "Equality operator?",
+      "choices": ["=", "==", "equals", "==="],
+      "answer": 2,
+      "image": "",
       "time": 15
+    },
+    {
+      "question": "Array length?",
+      "choices": ["size()", "length", "count()", "len()"],
+      "answer": 2,
+      "image": "",
+      "time": 15
+    },
+    {
+      "question": "Which is NOT primitive?",
+      "choices": ["int", "boolean", "double", "Integer"],
+      "answer": 4,
+      "image": "",
+      "time": 15
+    },
+    {
+      "question": "break does what?",
+      "choices": ["Skip loop", "Exit loop", "Restart", "Pause"],
+      "answer": 2,
+      "image": "",
+      "time": 15
+    },
+    {
+      "question": "What is output of: System.out.println(5 + \"5\")?",
+      "choices": ["10", "55", "Error", "5"],
+      "answer": 2,
+      "image": "",
+      "time": 20
+    },
+    {
+      "question": "Which collection allows duplicates?",
+      "choices": ["Set", "Map", "List", "None"],
+      "answer": 3,
+      "image": "",
+      "time": 20
+    },
+    {
+      "question": "Which keyword prevents inheritance?",
+      "choices": ["static", "final", "private", "const"],
+      "answer": 2,
+      "image": "",
+      "time": 20
+    },
+    {
+      "question": "What does 'this' refer to?",
+      "choices": ["Class", "Method", "Current object", "Parent"],
+      "answer": 3,
+      "image": "",
+      "time": 25
     }
   ]
 }

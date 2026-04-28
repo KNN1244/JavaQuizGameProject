@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5a850d3b-be99-4c7b-8072-21792f559e23" name="Changes" comment="Updated server and client classes. Still need to communicate with the gui.">
+      <change afterPath="$PROJECT_DIR$/src/Server/AnswerResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/quizGame/AnswerResult.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/quizGame/ClientEventListener.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/quizGame/Message.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/quizGame/QuizClientConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/ClientHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/DBConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/DBConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/FileLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/FileLoader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/Question.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/Question.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/Quiz.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/Quiz.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/Server.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/ServerFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/ServerFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server/UserCRUD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server/UserCRUD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quizGame/CardLayoutFrame.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/quizGame/CardLayoutFrame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quizGame/FileLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/quizGame/FileLoader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quizGame/GameClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/quizGame/GameClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/quizGame/Main.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;KNN1244&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/KNN1244/JavaQuizGameProject.git",
+    "accountId": "9361ac32-b00d-4144-8cff-67dad479fdc2"
+  },
+  "recentNewPullRequestHead": {
+    "server": {
+      "useHttp": false,
+      "host": "github.com",
+      "port": null,
+      "suffix": null
+    },
+    "owner": "KNN1244",
+    "repository": "JavaQuizGameProject"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="3Ak12VxC4vJdQwHrD5KannoYzDN" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.GameClient.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Server.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;v__1__02&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/kaung.000/OneDrive - Cal Poly Pomona/Senior year/Spring 2026 classes/ECE4319 Java/Java_Code/QuizGameServerClient/src/Server&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.inline.completion&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src\Server" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src\quizGame" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src\Server\resources\jsonFiles" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src\Server\resources\jsonFiles\" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\resources" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\src\quizGame" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\resources\serverResources" />
+      <recent name="C:\Users\kaung.000\OneDrive - Cal Poly Pomona\Senior year\Spring 2026 classes\ECE4319 Java\Java_Code\QuizGameServerClient\resources\clientResources" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="quizGame.resources" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="Server" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.GameClient">
+    <configuration name="GameClient" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="quizGame.GameClient" />
+      <module name="QuizGameServerClient" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="quizGame.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="quizGame.Main" />
+      <module name="QuizGameServerClient" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="quizGame.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Server" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Server.Server" />
+      <module name="QuizGameServerClient" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="quizGame.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.GameClient" />
+        <item itemvalue="Application.Server" />
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5a850d3b-be99-4c7b-8072-21792f559e23" name="Changes" comment="" />
+      <created>1773121549256</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773121549256</updated>
+      <workItem from="1773121553348" duration="595000" />
+      <workItem from="1773173948383" duration="256000" />
+      <workItem from="1773175818574" duration="1609000" />
+      <workItem from="1773184008099" duration="45000" />
+      <workItem from="1773259888764" duration="9500000" />
+      <workItem from="1773330844843" duration="1955000" />
+      <workItem from="1773346037576" duration="2774000" />
+      <workItem from="1773356278528" duration="477000" />
+      <workItem from="1773777879861" duration="869000" />
+      <workItem from="1774050959786" duration="229000" />
+    </task>
+    <task id="LOCAL-00001" summary="Added example server and client classes, updated the ImagePanel class for smoother animation.">
+      <option name="closed" value="true" />
+      <created>1774069626747</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774069626747</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added example server and client classes, updated the ImagePanel class for smoother animation.">
+      <option name="closed" value="true" />
+      <created>1774069667977</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774069667977</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Updated server and client classes. Still need to communicate with the gui.">
+      <option name="closed" value="true" />
+      <created>1776577112736</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1776577112736</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Added example server and client classes, updated the ImagePanel class for smoother animation." />
+    <MESSAGE value="Updated server and client classes. Still need to communicate with the gui." />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated server and client classes. Still need to communicate with the gui." />
+  </component>
+</project>

@@ -6,10 +6,10 @@ import java.awt.*;
 
 public class ImagePanel extends JPanel {
 
-    private Image backgroundImage;
+    private final Image backgroundImage;
     private int offset = 0;
 
-    private int speed = 2;
+    private final int speed = 2;
 
     public ImagePanel(Image backgroundImage, LayoutManager layoutManager, Border border) {
         this.setLayout(layoutManager);

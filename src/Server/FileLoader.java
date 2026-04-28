@@ -1,32 +1,34 @@
 package Server;
 
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FileLoader {
 
-    // Create a quiz object by parsing info into question objects
-    public Quiz loadQuiz(int index) {
+    public Quiz loadQuiz(int quizNumber) {
+        Path path = findQuizFile(quizNumber);
+        if (path == null) {
+            throw new RuntimeException("Could not find questions" + quizNumber + ".json in any known quiz directory.");
+        }
+
         try {
-            String content = new String(Files.readAllBytes(Paths.get("src/Server/resources/jsonFiles/questions" + index + ".json")));
+            String content = Files.readString(path);
             JSONObject quizObject = new JSONObject(content);
 
             String quizName = quizObject.getString("quizName");
             JSONArray questionsArray = quizObject.getJSONArray("questions");
             List<Question> questions = new ArrayList<>();
 
-            // get the question and make Question Objects
             for (int i = 0; i < questionsArray.length(); i++) {
                 JSONObject q = questionsArray.getJSONObject(i);
 
                 String questionText = q.getString("question");
-
                 JSONArray choicesArray = q.getJSONArray("choices");
                 List<String> options = new ArrayList<>();
 
@@ -34,36 +36,33 @@ public class FileLoader {
                     options.add(choicesArray.getString(j));
                 }
 
-                int correctIndex = q.getInt("answer");
-                String imagePath = q.getString("image");
-                int time = q.getInt("time");
+                int correctIndex = q.getInt("answer") - 1;
+                String imagePath = q.optString("image", "");
+                int time = q.optInt("time", 10);
 
-                // Create Question object
-                Question question = new Question(questionText, options, correctIndex, imagePath, time);
-
-                questions.add(question);
+                questions.add(new Question(questionText, options, correctIndex, imagePath, time));
             }
-            return new Quiz(quizName, questions);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
+            return new Quiz(quizName, questions);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read quiz file: " + path, e);
         }
     }
 
     public List<String> getQuizNames(int numberOfQuizzes) {
         List<String> quizNames = new ArrayList<>();
-        try {
-            for (int i = 1; i <= numberOfQuizzes; i++) {
-                String content = new String(Files.readAllBytes(Paths.get("src/quizGame/resources/jsonFiles/questions" + i + ".json")));
-                JSONObject quizObject = new JSONObject(content);
-                quizNames.add(quizObject.getString("quizName"));
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+        for (int i = 0; i < numberOfQuizzes; i++) {
+            quizNames.add(loadQuiz(i).getQuizName());
         }
-
         return quizNames;
+    }
+
+    private Path findQuizFile(int quizNumber) {
+        String fileName = "questions" + quizNumber + ".json";
+        Path candidate = Path.of("src/Server/resources/jsonFiles" , fileName);
+        if (Files.exists(candidate)) {
+            return candidate;
+        }
+        return null;
     }
 }
